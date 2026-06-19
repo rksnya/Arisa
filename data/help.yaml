@@ -1,0 +1,256 @@
+help:
+  nn:
+    usage: |
+      nn
+      nn <name>
+      nn <at> <name>
+    description: |
+      用户昵称设置命令如果不带任何参数，系统将自动获取并记录你当前的 QQ 昵称；
+      若之前已记录过，则会提重新将其同步为当前的 QQ 昵称
+      拥有 2 级及以上权限（如管理员或 KP）的成员可以通过 @ 目标玩家来强制修改他人的系统昵称
+
+  iden:
+    usage: |
+      iden <PL|OB>
+      iden <at> <identity>
+    description: |
+      身份管理命令（别名：sf、身份）
+      仅在群聊且游戏未开始时有效允许修改指定玩家的局内身份（如 PL 等）
+      玩家可以将自己身份改为PL或OB
+      无法修改身份等级比自己高的人；
+      且不能将其改成与自己相同或更高等级的身份
+      私聊或游戏进行中均无法使用此命令
+
+  whoami:
+    usage: |
+      whoami
+    description: |
+      身份与昵称自我查询命令
+      用于查询当前发送者在系统中所记录的昵称以及游戏身份如果当前没有身份（NONE），系统会特别提示；
+
+  sug:
+    usage: |
+      sug <suggestion_content>
+      jy <suggestion_content>
+    description: |
+      建议反馈命令
+
+  players:
+    usage: |
+      players [-at]
+    description: |
+      局内玩家列表查询命令，
+      列出当前所有已成功加入游戏的玩家昵称及总人数
+      如果游戏已经正式开始，此命令将无法使用
+      如果在命令中加入 `-at` 参数，则会at所有玩家
+
+  joke:
+    usage: |
+      joke
+      joke <joke_content>
+      xh
+      xh <joke_content>
+    description: |
+      如果不带任何参数，系统将从现有的笑话库中随机抽取一条笑话发送；
+      如果后面附加了文本参数，则会将该文本作为一条全新的笑话动态添加至全局笑话库中
+
+  state:
+    usage: |
+      state
+    description: |
+      状态与生涯查询命令该命令会根据当前游戏状态及玩家情况展示不同的卡片信息：
+      1. 当玩家已加入游戏且游戏处于进行中时，必须在私聊中使用（群聊会拒绝响应）系统会读取玩家当前的阵营、金币、角色、当前体力（AP值）等局内实时属性，并结合全局 AP 上限
+      2. 当游戏未开始或玩家处于局外时，系统会读取玩家的历史总局数、胜场、胜率、已获得成就以及头衔等战绩数据
+
+  bag:
+    usage: |
+      bag
+      bag <at>
+    description: |
+      背包物品查看命令不带参数时，用于查询自己的背包物品列表
+      2级以上可以通过 @ 目标玩家来查看别人的背包
+
+  give:
+    usage: |
+      give <at_target> <item_name> <item_num>
+      give <at_source> <at_target> <item_name> <item_num>
+    description: |
+      物品转移命令
+      1. 普通玩家可使用第一种格式，将自己背包中指定名称和数量的物品转赠给 @ 的目标玩家系统会自动校验背包数量，若自身物品不足则转赠失败
+      2. 拥有 2 级及以上权限的管理员或 KP 可以使用第二种格式，强行将物品从源玩家（第一个 @）的背包划转至目标玩家（第二个 @）的背包中
+
+  mv:
+    usage: |
+      mv list
+      mv <location>
+      mv <at> <location> [-no-kick]
+    description: |
+      地图移动与传送命令
+      1. 普通玩家输入 `mv list` 可查看除“黑市”外所有已公开的地图地点列表输入 
+         `mv <location>` 可前往指定地点移动时会扣除 1 点体力（AP），若体力不足则无法移动
+      2. 管理员可使用 `@玩家` 格式强制将他人传送至指定地点（不消耗AP点）
+
+  shop:
+    usage: |
+      shop [-tex]
+      shop <shop_name> [-tex]
+      shop <location> <shop_name> <item_name> <price> <description>
+      shop del <location> <shop_name> <item_name>
+    description: |
+      商店查看命令用于查看当前所在的群聊（地点）所关联的商店若当前地点有多个商店且未指定具体名称，会列出该地点的所有商店供选择；
+      若输入了商店名（或当前地点仅有一家商店），则会展示该商店内所有商品的序号、名称、价格和效果描述默认渲染为图片展示，
+      若在命令中加入 `-tex` 参数，则会强制切换为纯文本行展示
+      后两项限制三级以上
+      1. 普通配置格式：可在指定的地图地点、指定的商店中动态上架一件新商品，并直接规定其金币价格与文本效果描述若商店不存在则会自动建立
+      2. `del` 配置格式：可以将指定地点、指定商店中的某件商品执行下架抹除操作
+
+  buy:
+    usage: |
+      buy <shop_name> <item_name>
+      buy <shop_name> <item_name> <item_num>
+    description: |
+      商品购买命令玩家在当前群聊绑定的地点内，通过指定商店名称和商品名称进行购买，数量可选（默认购买 1 个）
+
+  add:
+    usage: |
+      add <item_name> <item_num>
+      add <at> <item_name> <item_num>
+    description: |
+      物品给予命令允许 KP 为自己或通过 @（或输入 @UID）指定的玩家背包中凭空创造并添加指定数量的物品物品数量必须为正整数
+
+  remove:
+    usage: |
+      remove <item_name> <item_num>
+      remove <at> <item_name> <item_num>
+      rm <item_name> <item_num>
+      rm <at> <item_name> <item_num>
+      sc <item_name> <item_num>
+      sc <at> <item_name> <item_num>
+    description: |
+      物品扣除命令允许 KP 从自己或通过 @（或输入 @UID）指定的玩家背包中扣除指定数量的物品
+
+  clear:
+    usage: |
+      clear
+      clear <at>
+    description: |
+      背包清空命令用于彻底清空自己或通过 @ 指定的玩家的整个背包，将其持有的所有物品全部抹除，使其处于空空如也的状态
+
+  money:
+    usage: |
+      money <+/-amount>
+      money <at|@UID> <+/-amount>
+    description: |
+      金币管理命令动态调整自己或 @ 指定玩家的钱包余额金额参数必须带有正负号前缀（例如 `+500` 或 `-200`）
+
+  ap:
+    usage: |
+      ap <+/-amount>
+      ap <at> <+/-amount>
+      ap players <+/-amount>
+    description: |
+      体力AP管理命令用于动态增减自己或 @ 指定玩家的当前局内行动点数（AP/体力）参数必须带正负号（如 `+2` 或 `-1`）；
+      在进行增加时，若增加后的 AP 超过了全局设定的上限（ap_limit），会自动将其截断并强行设置为上限值
+      使用players代表全部玩家
+
+  achieve:
+    usage: |
+      achieve <at> del <achievement_name>
+      achieve <at> <achievement_name> <description>
+    description: |
+      成就管理命令用于配置玩家的成就系统：
+      1. 使用 `del` 格式可以删除 @ 指定玩家已获得的某项特定成就
+      2. 采用普通格式时，可以为指定玩家颁发一项新成就，并为其写入详细的成就达成描述，这些信息会在玩家的生涯卡片中展示
+
+  ban:
+    usage: |
+      ban <at> <time_in_seconds>
+    description: |
+      禁言命令用于对群内指定的玩家执行封禁（禁言）操作不能封禁自己，
+      也不能封禁级别相同或权限比自己更高的人封禁的时间（单位：秒）必须是 60 的倍数
+
+  map:
+    usage: |
+      map <location_name>
+      map del
+      map <group_id> <location_name>
+    description: |
+      地图节点注册命令用于维护整个跑团系统的群聊与游戏地图地点的映射关系：
+      1. 输入地点名称可直接将当前的群聊群组绑定为该地点
+      2. 输入 `del` 可以注销当前群聊与已知地点的映射
+      3. 输入特定的群号和地点名称，可以跨群将任意群聊绑定到全局地图的指定节点上
+
+  sugs:
+    usage: |
+      sugs view
+      sugs del <index>
+      建议列表 view
+      建议列表 del <index>
+    description: |
+      建议列表管理命令用于审核和管理玩家提交的意见反馈输入 `view` 可以列出所有玩家提交的内容及其对应的索引编号；
+      输入 `del` 加上对应的索引编号可以从数据库中彻底删除该条建议
+
+  title:
+    usage: |
+      title <at> <title_text>
+    description: |
+      头衔授予命令为 @ 的目标玩家赋予一个自定义的特殊文本头衔该头衔会被写入玩家数据中，并在该玩家查阅个人状态（state）或背包（bag）生成的图片界面中通过中括号的形式醒目展示
+
+  quit:
+    usage: |
+      quit
+      quit <token>
+    description: |
+      机器人退群命令控制机器人退出当前所在的群组或直接解散群
+      为了防止误操作：首次输入 `quit` 时，机器人会随机生成一个 5 位数字的验证码（Token）；
+      管理员必须在下一次输入 `quit <token>` 且验证码完全匹配时，机器人才会正式执行退群/解散操作
+
+  where:
+    usage: |
+      where
+      where <location_name>
+    description: |
+      位置查询与呼叫命令
+      1. 当不带任何参数时，机器人会检测并返回当前所在的群组在全局地图中登记的真实地点名称，若未登记则会提示迷路
+      2. 当带上地点名称参数时，机器人会跨群组前往该地点绑定的群聊里发送一条呼叫消息，并在当前群向管理员确认已成功呼叫
+
+  card:
+    usage: |
+      card
+    description: |
+      形象卡片生成命令）调用后台的玩家卡片绘图引擎，抓取该管理员的最新生涯与系统数据，在内存中渲染成完整的图片字节流，并使用 Base64 协议编码直接封装成图片消息段发送出来
+
+  r:
+    usage: |
+      r <dice_expr>
+    description: |
+      通用掷骰命令（需要 1 级及以上权限）支持 Coc 跑团标准的掷骰算术表达式（例如 `3d6+2`, `1d100-5`, `2d20` 等），也支持直接的加减固定数值修正系统会解析表达式，对每一个骰子执行随机落点计算，并在群内公开返回形如 `+2d6[3+5]+2 = 10` 的极其详细的掷骰点数拆解过程与最终的求和结果
+
+  ra:
+    usage: |
+      ra <property_name> <base_value>
+    description: |
+      技能/属性检定命令（需要 1 级及以上权限）用于进行跑团中的对抗或技能成功率检定
+      需要输入要鉴定的项目名称以及角色的该项属性/技能的基础成功率（1-100）系统会自动掷出一个 D100（百面骰），
+      并将掷出的结果与基础值按照标准 COC 规则进行对比判定，
+      最终返回并高亮提示判定级别：“大成功”、“极难成功”、“困难成功”、“成功”、“失败”或“大失败”
+  game:
+    usage: |
+      game start
+      game pause
+      game stop <faction|none>
+    description: |
+      使用start参数开始游戏
+      pause暂停以及stop <获胜阵营>停止
+
+  board:
+    usage: |
+      board <content>
+    description: |
+      向所有PL发送一条私聊
+
+  pay:
+    usage: |
+      pay <at_target> <amount>
+    description: |
+      金币转账命令允许玩家将自己钱包中的金币转移给 @ 指定的目标玩家金额必须为正整数且不能超过自己的当前余额

@@ -1,0 +1,39 @@
+#玩家数量和分配阵营
+player_count:
+  #玩家数
+  5:
+    dwarf: 4
+    mid: 0
+    gnome: 1
+  6:
+    dwarf: 5
+    mid: 0
+    gnome: 1
+  7:
+    dwarf: 6
+    mid: 0
+    gnome: 1
+  8:
+    dwarf: 6
+    mid: 0
+    gnome: 2
+  9:
+    dwarf: 6
+    mid: 0
+    gnome: 3
+  10:
+    dwarf: 7
+    mid: 0
+    gnome: 3
+  12:
+    dwarf: 8
+    mid: 1
+    gnome: 3
+  13:
+    dwarf: 9
+    mid: 1
+    gnome: 3
+  16:
+    dwarf: 10
+    mid: 2
+    gnome: 4

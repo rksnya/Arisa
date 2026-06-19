@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: transparent;
+    padding: 32px 28px;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: 440px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+/* ── 顶部 Header ── */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #F0F0F0;
+}
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.header-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1F2937;
+    letter-spacing: 0.02em;
+}
+.header-sub {
+    font-size: 12px;
+    color: #9CA3AF;
+}
+.header-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+}
+
+/* ── 指令分组 ── */
+.group {
+    margin-bottom: 16px;
+}
+.group:last-child { margin-bottom: 0; }
+
+.group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.group-label {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+.group-line {
+    flex: 1;
+    height: 1px;
+    background: #F3F4F6;
+}
+
+.cmd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+}
+.cmd-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    border-bottom: 1px dotted #F3F4F6;
+}
+.cmd-row:nth-last-child(-n+2) { border-bottom: none; }
+.cmd-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #374151;
+    font-family: "Consolas", "Courier New", monospace;
+    min-width: 72px;
+    white-space: nowrap;
+}
+.cmd-brief {
+    font-size: 12px;
+    color: #6B7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── 底部提示 ── */
+.footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #F0F0F0;
+    font-size: 11px;
+    color: #9CA3AF;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+    <div class="header">
+        <div class="header-left">
+            <span class="header-title">✦ 指令列表</span>
+            <span class="header-sub">使用 help [指令名] 查看详情喵</span>
+        </div>
+        {% if level != "none" %}
+        <span class="header-badge" style="background:{{ groups[0].bg }}; color:{{ groups[0].text }};">
+            {{ groups[0].label }}
+        </span>
+        {% endif %}
+    </div>
+
+    {% for group in groups %}
+    <div class="group">
+        <div class="group-header">
+            <span class="group-label" style="background:{{ group.bg }}; color:{{ group.text }};">
+                {{ group.label }}
+            </span>
+            <div class="group-line"></div>
+        </div>
+        <div class="cmd-grid">
+            {% for cmd in group.commands %}
+            <div class="cmd-row">
+                <span class="cmd-name">{{ cmd.name }}</span>
+                <span class="cmd-brief">{{ cmd.brief }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="footer">menu [等级] 按权限等级筛选 · help [指令] 查看用法</div>
+
+</div>
+</body>
+</html>

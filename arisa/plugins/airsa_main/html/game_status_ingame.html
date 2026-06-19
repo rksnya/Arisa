@@ -1,0 +1,181 @@
+    <style>
+:root {
+    /* --color-border-tertiary: black; */
+    --border-radius-lg : 10px;
+    --c-gold: #e8a422;
+    --c-gold-light: #faeeda;
+    --c-gold-dark: #633806;
+    --c-hp-fill: #1D9E75;
+    --c-hp-bg: #9FE1CB;
+    --c-badge-bg: #EEEDFE;
+    --c-badge-text: #3C3489;
+
+
+  }
+  .panel { padding: 1.25rem 0; max-width: 600px; }
+  .card {
+    width: 400px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--c-badge-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--c-badge-text); font-weight: 500;
+  }
+  .username { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* 圆形头像 */
+    border: 2px solid var(--c-badge-bg); /* 给头像加一圈淡色边框 */
+    object-fit: cover;
+}
+  .subtitle { font-size: 12px; color: var(--color-text-secondary); margin: 0; }
+  .badge {
+    margin-left: auto;
+    background: var(--c-badge-bg);
+    color: var(--c-badge-text);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .row:last-child { border-bottom: none; }
+  .row-label {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--color-text-secondary);
+  }
+  .row-label i { font-size: 16px; }
+  .row-value { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .hp-row { flex-direction: column; align-items: stretch; gap: 7px; }
+  .hp-header { display: flex; justify-content: space-between; align-items: center; }
+  .hp-bar-bg {
+    height: 8px; border-radius: 99px;
+    background: #9FE1CB;
+    overflow: hidden;
+  }
+  .hp-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: #1D9E75;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .money-val { color: var(--c-gold); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .stat-block {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 0.85rem 0.85rem 0.7rem;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-num { 
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-text-primary); 
+    display: block;
+    width: 100%;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(14px, 4vw, 22px);
+    }
+  .stat-lbl { font-size: 12px; color: var(--color-text-secondary); }
+  .achieve-list { margin-top: 0.5rem; }
+  .achieve-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 13px;
+  }
+      body {
+        background-color: transparent;
+        padding: 40px;
+        /* display: flex; */
+        justify-content: center;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+  .achieve-item:last-child { border-bottom: none; }
+  .achieve-icon {
+    background: #FAEEDA; color: #633806;
+    font-size: 13px; border-radius: var(--border-radius-md);
+    padding: 3px 7px; white-space: nowrap; font-weight: 500;
+  }
+  .achieve-desc { color: var(--color-text-secondary); line-height: 1.5; }
+  .hint { font-size: 12px; color: var(--color-text-secondary); margin-top: 0.85rem; text-align: center; }
+  .section-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--color-text-secondary); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .win-bar-bg {
+    height: 6px; border-radius: 99px;
+    background: var(--color-background-secondary);
+    overflow: hidden; margin-top: 6px;
+  }
+  .win-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: #1D9E75;
+  }
+  .winrate-block { display: flex; flex-direction: column; }
+</style>
+  <div class="card">
+    <div class="card-header">
+        <div class="avatar-container">
+            <img src="{{ avatar }}" class="user-avatar" alt="头像">
+        </div>
+      <div>
+        <p class="username">{{nick_name}}</p>
+        <p class="subtitle">当前局</p>
+      </div>
+      <span class="badge">游戏中</span>
+    </div>
+
+    <div class="row">
+      <span class="row-label"><i class="ti ti-shield-half-filled" aria-hidden="true"></i> 阵营</span>
+      <span class="row-value">{{faction}}</span>
+    </div>
+    <div class="row">
+      <span class="row-label"><i class="ti ti-mask" aria-hidden="true"></i> 身份</span>
+      <span class="row-value">{{role}}</span>
+    </div>
+    <div class="row">
+      <span class="row-label"><i class="ti ti-coin" aria-hidden="true"></i> 金钱</span>
+      <span class="row-value money-val">{{money}}</span>
+    </div>
+    <div class="row hp-row" style="padding: 10px 0;">
+      <div class="hp-header">
+        <span class="row-label"><i class="ti ti-heart" aria-hidden="true"></i> 体力</span>
+        <span class="row-value" id="hp-text">{{power}} / {{limit}}</span>
+      </div>
+      <div class="hp-bar-fill" 
+            style="width: {{persent}}%; 
+                    background-color: {% if persent < 30 %}#e74c3c{% elif persent < 60 %}#f1c40f{% else %}#1D9E75{% endif %};">
+        </div>
+    </div>
+
+    <p class="hint">使用 help &lt;身份&gt; 获取身份详情喵</p>
+  </div>

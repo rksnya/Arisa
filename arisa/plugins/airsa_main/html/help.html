@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: transparent;
+    padding: 32px 28px;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: 400px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.cmd-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #F0F0F0;
+}
+.cmd-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1F2937;
+    font-family: "Consolas", "Courier New", monospace;
+}
+.cmd-aliases {
+    font-size: 12px;
+    color: #9CA3AF;
+    margin-top: 4px;
+}
+.cmd-aliases span {
+    background: #F3F4F6;
+    padding: 2px 7px;
+    border-radius: 12px;
+    margin-right: 4px;
+    font-family: "Consolas", "Courier New", monospace;
+}
+.level-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.description {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+.usage-block {
+    background: #F9FAFB;
+    border-left: 4px solid #ff35eb;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+}
+.usage-line {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.9;
+}
+
+.example-list { display: flex; flex-direction: column; gap: 6px; }
+.example-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F9FAFB;
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid #F0F0F0;
+}
+.example-arrow { font-size: 13px; color: #ff35eb; font-weight: bold; }
+.example-text  { font-family: "Consolas", "Courier New", monospace; font-size: 13px; color: #374151; }
+
+.overview-hint {
+    text-align: center;
+    padding: 20px 0 8px;
+    color: #9CA3AF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.overview-hint .keyword {
+    display: inline-block;
+    background: #EEEDFE;
+    color: #3C3489;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin: 2px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+{% if mode == "overview" %}
+    <div style="border-left:4px solid #ff35eb; padding-left:14px; margin-bottom:18px;">
+        <div style="font-size:20px; font-weight:bold; color:#1F2937;">✦ Airsa 帮助</div>
+        <div style="font-size:12px; color:#9CA3AF; margin-top:3px;">使用 help [指令名] 查看详细说明</div>
+    </div>
+    <div class="overview-hint">
+        试试这些指令吧喵～<br><br>
+        {% for cmd in cmd_list %}
+        <span class="keyword">{{ cmd }}</span>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="cmd-header">
+        <div>
+            <div class="cmd-title">{{ name }}</div>
+            {% if aliases %}
+            <div class="cmd-aliases">
+                别名：{% for a in aliases %}<span>{{ a }}</span>{% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <span class="level-badge" style="background:{{ level_bg }}; color:{{ level_text }};">
+            {{ level_label }}
+        </span>
+    </div>
+
+    {% if description %}
+    <p class="description">{{ description }}</p>
+    {% endif %}
+
+    <div class="section-label">用法</div>
+    <div class="usage-block">
+        {% for line in usage_lines %}
+        <div class="usage-line">{{ line | e }}</div>
+        {% endfor %}
+    </div>
+
+    {% if examples %}
+    <div class="section-label">示例</div>
+    <div class="example-list">
+        {% for ex in examples %}
+        <div class="example-item">
+            <span class="example-arrow">›</span>
+            <span class="example-text">{{ ex }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endif %}
+
+</div>
+</body>
+</html>

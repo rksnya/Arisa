@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+    /* 1. 基础重置：确保截图没有死角 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* 2. 背景：截图时保持纯黑（或者你喜欢的深色），方便把白卡片衬托出来 */
+    body {
+        background-color: #F9FAFB;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+        font-family: sans-serif;
+    }
+
+    /* 3. 地区大容器：去掉所有黑边！ */
+    .shop-card {
+        width: 600px;
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3); /* 强力阴影，让它像浮在桌面上 */
+    }
+
+    /* 4. 标题样式 */
+    .title {
+        font-size: 26px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 25px;
+        border-left: 6px solid #ff35eb;
+        padding-left: 15px;
+        line-height: 1;
+    }
+
+    /* 5. 商店列表：Flex 布局的精髓 */
+    .shop-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        
+    }
+
+    /* 6. 单个商店方块：去掉边框，用背景色和轻微圆角 */
+    .shop {
+        flex: 1; 
+        min-width: 130px; /* 控制一行大概排 3-4 个 */
+        background-color: #f3f4f6;
+        border-radius: 12px;
+        padding: 20px 10px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* 不要用 2px black！用下面这个极淡的边框 */
+        border: 1px solid #e5e7eb;
+    }
+
+    .shop .name {
+        font-size: 18px;
+        color: #1f2937;
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+    <div class="shop-card">
+        <div class="title">{{location}}</div>
+        <div class="shop-list">
+        {% for shop in shops %}
+            <div class="shop">
+                <div class="name"><b>{{shop.name}}</b></div>
+            </div>
+        {% endfor %}</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "roles": {
+        "BKP": 3,
+        "KP": 2,
+        "PL": 1,
+        "OB": 0,
+        "杂鱼": -1
+    },
+    "game_status": "started",
+    "players": [
+        ""
+    ],
+    "num_players": 9,
+    "map": {
+    },
+    "ap_limit": 20,
+    "pool": []
+}
